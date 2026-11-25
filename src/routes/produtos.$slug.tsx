@@ -39,7 +39,9 @@ export const Route = createFileRoute("/produtos/$slug")({
   ),
   errorComponent: ({ error }) => (
     <SiteLayout>
-      <div className="container-x py-40 text-center text-foreground/70">{error.message}</div>
+      <div className="container-x py-40 text-center text-foreground/70">
+        {error instanceof Error ? error.message : "Erro inesperado"}
+      </div>
     </SiteLayout>
   ),
   component: ProductPage,
