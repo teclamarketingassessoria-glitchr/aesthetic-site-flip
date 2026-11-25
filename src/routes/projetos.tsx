@@ -10,6 +10,11 @@ import janela from "@/assets/projects/janela-classica.jpg";
 import casaModerna from "@/assets/projects/casa-moderna-vidros.jpg";
 import portaPivotante from "@/assets/projects/porta-pivotante-madeira.jpg";
 import areaPiscina from "@/assets/projects/area-piscina-correr.jpg";
+import fachada1 from "@/assets/products/fachada-1.png.asset.json";
+import fachada2 from "@/assets/products/fachada-2.png.asset.json";
+import fachada3 from "@/assets/products/fachada-3.png.asset.json";
+import fachada4 from "@/assets/products/fachada-4.png.asset.json";
+import fachada5 from "@/assets/products/fachada-5.png.asset.json";
 
 export const Route = createFileRoute("/projetos")({
   head: () => ({
@@ -35,6 +40,11 @@ const projects = [
   { name: "Residência Contemporânea", location: "Brusque, SC", ratio: "3/4", img: casaModerna },
   { name: "Porta Pivotante em Madeira", location: "Itajaí, SC", ratio: "4/5", img: portaPivotante },
   { name: "Área de Piscina", location: "Brusque, SC", ratio: "3/4", img: areaPiscina },
+  { name: "Casa Branca com Palmeiras", location: "Itajaí, SC", ratio: "4/5", img: fachada1.url },
+  { name: "Residência com Piscina", location: "Balneário Camboriú, SC", ratio: "3/4", img: fachada2.url },
+  { name: "Casa com Garagem", location: "Brusque, SC", ratio: "4/5", img: fachada3.url },
+  { name: "Fachada com Grandes Vãos", location: "Itajaí, SC", ratio: "3/4", img: fachada4.url },
+  { name: "Vista Aérea", location: "Balneário Camboriú, SC", ratio: "4/5", img: fachada5.url },
 ];
 
 function ProjectsPage() {

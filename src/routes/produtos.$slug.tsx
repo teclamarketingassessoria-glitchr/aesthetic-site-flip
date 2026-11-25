@@ -4,6 +4,7 @@ import { SiteLayout } from "@/components/site/SiteLayout";
 import { Reveal } from "@/components/site/Reveal";
 import { ImagePlaceholder } from "@/components/site/ImagePlaceholder";
 import { products } from "@/data/products";
+import { productImages } from "@/data/product-images";
 
 export const Route = createFileRoute("/produtos/$slug")({
   loader: ({ params }) => {
@@ -48,6 +49,7 @@ function ProductPage() {
   const { product } = Route.useLoaderData();
   const idx = products.findIndex((p) => p.slug === product.slug);
   const next = products[(idx + 1) % products.length];
+  const images = productImages[product.slug] ?? [];
 
   return (
     <SiteLayout>
@@ -81,8 +83,30 @@ function ProductPage() {
       <section className="pb-20">
         <div className="container-x">
           <Reveal>
-            <ImagePlaceholder label={`${product.name} · foto principal`} ratio="16/9" />
+            {images[0] ? (
+              <div className="overflow-hidden bg-stone" style={{ aspectRatio: "16/9" }}>
+                <img src={images[0]} alt={product.name} className="w-full h-full object-cover" />
+              </div>
+            ) : (
+              <ImagePlaceholder label={`${product.name} · foto principal`} ratio="16/9" />
+            )}
           </Reveal>
+          {images.length > 1 && (
+            <div className="grid grid-cols-2 md:grid-cols-3 gap-6 mt-6">
+              {images.slice(1).map((src, i) => (
+                <Reveal key={src} delay={i * 0.08}>
+                  <div className="overflow-hidden bg-stone" style={{ aspectRatio: "4/3" }}>
+                    <img
+                      src={src}
+                      alt={`${product.name} · foto ${i + 2}`}
+                      className="w-full h-full object-cover"
+                      loading="lazy"
+                    />
+                  </div>
+                </Reveal>
+              ))}
+            </div>
+          )}
         </div>
       </section>
 

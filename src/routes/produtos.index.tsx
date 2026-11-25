@@ -4,6 +4,7 @@ import { SiteLayout } from "@/components/site/SiteLayout";
 import { Reveal } from "@/components/site/Reveal";
 import { ImagePlaceholder } from "@/components/site/ImagePlaceholder";
 import { products } from "@/data/products";
+import { productImages } from "@/data/product-images";
 
 export const Route = createFileRoute("/produtos/")({
   head: () => ({
@@ -43,7 +44,18 @@ function ProductsPage() {
           {products.map((p, i) => (
             <Reveal key={p.slug} delay={(i % 3) * 0.08}>
               <Link to="/produtos/$slug" params={{ slug: p.slug }} className="group block">
-                <ImagePlaceholder label={p.name} ratio="4/5" className="mb-6" />
+                {productImages[p.slug]?.[0] ? (
+                  <div className="overflow-hidden bg-stone mb-6" style={{ aspectRatio: "4/5" }}>
+                    <img
+                      src={productImages[p.slug][0]}
+                      alt={p.name}
+                      className="w-full h-full object-cover transition-transform duration-[1200ms] group-hover:scale-105"
+                      loading="lazy"
+                    />
+                  </div>
+                ) : (
+                  <ImagePlaceholder label={p.name} ratio="4/5" className="mb-6" />
+                )}
                 <div className="flex items-baseline justify-between gap-4 mb-2">
                   <p className="eyebrow">{String(i + 1).padStart(2, "0")}</p>
                   <ArrowUpRight size={18} className="text-foreground/30 group-hover:text-primary transition-colors" />
