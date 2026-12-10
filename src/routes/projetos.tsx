@@ -1,15 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { SiteLayout } from "@/components/site/SiteLayout";
 import { Reveal } from "@/components/site/Reveal";
-import fachadaClassica from "@/assets/projects/fachada-classica.jpg";
-import casaPiscina from "@/assets/projects/casa-piscina.jpg";
-import garagem from "@/assets/projects/garagem-noturna.jpg";
-import portaBranca from "@/assets/projects/porta-entrada-branca.jpg";
-import portaDupla from "@/assets/projects/porta-dupla-detalhe.jpg";
-import janela from "@/assets/projects/janela-classica.jpg";
-import casaModerna from "@/assets/projects/casa-moderna-vidros.jpg";
-import portaPivotante from "@/assets/projects/porta-pivotante-madeira.jpg";
-import areaPiscina from "@/assets/projects/area-piscina-correr.jpg";
 import fachada1 from "@/assets/products/fachada-1.png.asset.json";
 import fachada2 from "@/assets/products/fachada-2.png.asset.json";
 import fachada3 from "@/assets/products/fachada-3.png.asset.json";
@@ -24,6 +15,8 @@ export const Route = createFileRoute("/projetos")({
       { property: "og:title", content: "Projetos — Carcki" },
       { property: "og:description", content: "Obras realizadas com esquadrias de PVC Carcki." },
       { property: "og:url", content: "/projetos" },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [{ rel: "canonical", href: "/projetos" }],
   }),
@@ -31,20 +24,11 @@ export const Route = createFileRoute("/projetos")({
 });
 
 const projects = [
-  { name: "Residência Clássica", location: "Brusque, SC", ratio: "3/4", img: fachadaClassica },
-  { name: "Casa com Piscina", location: "Itajaí, SC", ratio: "4/5", img: casaPiscina },
-  { name: "Garagem Iluminada", location: "Brusque, SC", ratio: "3/4", img: garagem },
-  { name: "Entrada Principal", location: "Florianópolis, SC", ratio: "4/5", img: portaBranca },
-  { name: "Porta Dupla Pivotante", location: "Balneário Camboriú, SC", ratio: "3/4", img: portaDupla },
-  { name: "Janela Clássica", location: "Blumenau, SC", ratio: "4/5", img: janela },
-  { name: "Residência Contemporânea", location: "Brusque, SC", ratio: "3/4", img: casaModerna },
-  { name: "Porta Pivotante em Madeira", location: "Itajaí, SC", ratio: "4/5", img: portaPivotante },
-  { name: "Área de Piscina", location: "Brusque, SC", ratio: "3/4", img: areaPiscina },
-  { name: "Casa Branca com Palmeiras", location: "Itajaí, SC", ratio: "4/5", img: fachada1.url },
-  { name: "Residência com Piscina", location: "Balneário Camboriú, SC", ratio: "3/4", img: fachada2.url },
-  { name: "Casa com Garagem", location: "Brusque, SC", ratio: "4/5", img: fachada3.url },
-  { name: "Fachada com Grandes Vãos", location: "Itajaí, SC", ratio: "3/4", img: fachada4.url },
-  { name: "Vista Aérea", location: "Balneário Camboriú, SC", ratio: "4/5", img: fachada5.url },
+  { name: "Casa Branca com Palmeiras", ratio: "4/5", img: fachada1.url },
+  { name: "Residência com Piscina", ratio: "3/4", img: fachada2.url },
+  { name: "Casa com Garagem", ratio: "4/5", img: fachada3.url },
+  { name: "Fachada com Grandes Vãos", ratio: "3/4", img: fachada4.url },
+  { name: "Vista Aérea", ratio: "4/5", img: fachada5.url },
 ];
 
 function ProjectsPage() {
@@ -75,7 +59,6 @@ function ProjectsPage() {
               </div>
               <div className="mt-5 flex items-baseline justify-between">
                 <h2 className="font-display text-2xl text-ink">{p.name}</h2>
-                <p className="text-xs tracking-widest uppercase text-muted-foreground">{p.location}</p>
               </div>
             </Reveal>
           ))}

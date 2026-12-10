@@ -14,6 +14,8 @@ export const Route = createFileRoute("/produtos/")({
       { property: "og:title", content: "Produtos — Carcki" },
       { property: "og:description", content: "Portas e janelas de PVC com tecnologia belga." },
       { property: "og:url", content: "/produtos" },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [{ rel: "canonical", href: "/produtos" }],
   }),

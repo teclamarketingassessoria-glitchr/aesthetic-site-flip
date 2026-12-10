@@ -12,6 +12,8 @@ export const Route = createFileRoute("/sobre")({
       { property: "og:title", content: "Sobre — Carcki" },
       { property: "og:description", content: "Tecnologia belga Deceuninck e excelência nacional." },
       { property: "og:url", content: "/sobre" },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [{ rel: "canonical", href: "/sobre" }],
   }),
