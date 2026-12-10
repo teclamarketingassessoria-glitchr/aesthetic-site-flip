@@ -7,17 +7,20 @@ import { ImagePlaceholder } from "@/components/site/ImagePlaceholder";
 import { KenBurnsHero } from "@/components/site/KenBurnsHero";
 import { products } from "@/data/products";
 import heroImage from "@/assets/projects/casa-piscina.jpg";
-import { productImages as catalogImages } from "@/data/product-images";
+import productPortaImg from "@/assets/projects/porta-entrada-branca.jpg";
+import productJanelaImg from "@/assets/projects/janela-classica.jpg";
+import productCorrerImg from "@/assets/projects/area-piscina-correr.jpg";
+import productJanelasBrancaImg from "@/assets/projects/janela-branca.jpg";
 import diferenciaisImg from "@/assets/projects/casa-moderna-vidros.jpg";
 import teamCarckiImg from "@/assets/team-carcki.jpg";
 
 const WA_LINK = "https://api.whatsapp.com/send?phone=5547992140321";
 
 const productImages: Record<string, string> = {
-  "porta-de-abrir": catalogImages["porta-de-abrir"]?.[0] ?? "",
-  "janela-de-correr": catalogImages["janela-de-correr"]?.[0] ?? "",
-  "porta-de-correr": catalogImages["porta-de-correr"]?.[0] ?? "",
-  "janelas": catalogImages["janelas"]?.[0] ?? "",
+  "porta-de-abrir": productPortaImg,
+  "janela-de-correr": productJanelaImg,
+  "porta-de-correr": productCorrerImg,
+  "janelas": productJanelasBrancaImg,
 };
 
 export const Route = createFileRoute("/")({
