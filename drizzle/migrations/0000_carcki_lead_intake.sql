@@ -1,0 +1,6 @@
+CREATE TABLE public.carcki_leads (id uuid PRIMARY KEY, created_at timestamptz NOT NULL DEFAULT now(), scope text NOT NULL, city_choice text NOT NULL, city text NOT NULL, construction_stage text NOT NULL, timing text NOT NULL, architectural_project text NOT NULL, classification text NOT NULL, full_name text NOT NULL, phone text NOT NULL, email text NOT NULL DEFAULT '', route text NOT NULL DEFAULT 'lp_portas_janelas', focus text NOT NULL, source text NOT NULL, attribution jsonb NOT NULL DEFAULT '{}'::jsonb, analytics_consent boolean NOT NULL DEFAULT false, payload_hash text NOT NULL, ip_hash text NOT NULL, notification_sent boolean NOT NULL DEFAULT false);
+GRANT ALL ON public.carcki_leads TO service_role;
+REVOKE ALL ON public.carcki_leads FROM anon, authenticated;
+ALTER TABLE public.carcki_leads ENABLE ROW LEVEL SECURITY;
+CREATE INDEX carcki_leads_created_at_idx ON public.carcki_leads (created_at DESC);
+CREATE INDEX carcki_leads_ip_created_idx ON public.carcki_leads (ip_hash, created_at DESC);
