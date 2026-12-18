@@ -12,7 +12,7 @@ import productJanelaImg from "@/assets/projects/janela-classica.jpg";
 import productCorrerImg from "@/assets/projects/area-piscina-correr.jpg";
 import productJanelasBrancaImg from "@/assets/projects/janela-branca.jpg";
 import diferenciaisImg from "@/assets/projects/casa-moderna-vidros.jpg";
-import teamCarckiImg from "@/assets/team-carcki.jpg";
+import teamCarckiImg from "@/assets/equipe-carcki-quatro-pessoas.jpg.asset.json";
 
 const WA_LINK = "https://api.whatsapp.com/send?phone=5547992140321";
 
@@ -115,8 +115,11 @@ function HomePage() {
           <Reveal>
             <div className="relative overflow-hidden">
               <img
-                src={teamCarckiImg}
+                src={teamCarckiImg.url}
                 alt="Equipe Carcki"
+                width={1400}
+                height={900}
+                loading="lazy"
                 className="w-full h-auto"
               />
             </div>
